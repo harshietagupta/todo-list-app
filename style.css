@@ -1,0 +1,355 @@
+/* ==========================
+   GOOGLE FONT
+========================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Playfair+Display:wght@600;700&display=swap');
+
+/* ==========================
+   RESET
+========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:"Poppins",sans-serif;
+    background:#F7F5F2;
+    color:#444;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:30px 15px;
+}
+
+/* ==========================
+   MAIN CONTAINER
+========================== */
+
+.container{
+
+    width:100%;
+    max-width:550px;
+    background:#ffffff;
+    border-radius:28px;
+    padding:35px;
+    box-shadow:
+    0 10px 30px rgba(0,0,0,.08);
+
+}
+
+
+h1{
+
+    font-family:"Playfair Display",serif;
+    text-align:center;
+    font-size:2.4rem;
+    color:#2E2E2E;
+    margin-bottom:8px;
+
+}
+
+.subtitle{
+
+    text-align:center;
+    color:#8A8A8A;
+    margin-bottom:30px;
+    font-size:.95rem;
+
+}
+
+/* INPUT */
+
+.input-group{
+
+    display:flex;
+    gap:12px;
+    margin-bottom:25px;
+}
+
+#todo-input{
+
+    flex:1;
+    padding:14px 18px;
+    border:none;
+    border-radius:14px;
+    background:#F3F3F3;
+    font-size:1rem;
+    outline:none;
+    transition:.3s;
+
+}
+
+#todo-input:focus{
+    background:white;
+    box-shadow:0 0 0 3px #E6DDD6;
+}
+
+#add-btn{
+
+    padding:14px 24px;
+    border:none;
+    border-radius:14px;
+    background:#D8C4B6;
+    color:white;
+    cursor:pointer;
+    font-size:.95rem;
+    transition:.3s;
+    font-weight:500;
+
+}
+
+#add-btn:hover{
+
+    background:#C8AE9E;
+    transform:translateY(-2px);
+
+}
+
+/*  COUNTER */
+
+.counter{
+display:flex;
+justify-content:space-between;
+margin-bottom:20px;
+font-size:.9rem;
+color:#888;
+}
+
+
+.filters{
+display:flex;
+justify-content:center;
+gap:10px;
+margin-bottom:25px;
+}
+
+.filter-btn{
+border:none;
+padding:8px 16px;
+border-radius:20px;
+background:#EFEAE6;
+cursor:pointer;
+transition:.3s;
+font-size:.9rem;
+}
+
+.filter-btn:hover{
+background:#D8C4B6;
+color:white;
+}
+
+.filter-btn.active{
+background:#C8AE9E;
+color:white;
+}
+
+#todo-list{
+list-style:none;
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+
+.todo-item{
+display:flex;
+align-items:center;
+gap:15px;
+padding:16px;
+border-radius:18px;
+background:#FBFBFB;
+box-shadow:0 6px 15px rgba(0,0,0,.05);
+transition:.3s;
+}
+
+.todo-item:hover{
+transform:translateY(-3px);
+}
+
+
+.todo-item input[type="checkbox"]{
+
+width:18px;
+height:18px;
+accent-color:#B89F91;
+cursor:pointer;
+}
+
+
+.todo-text{
+flex:1;
+font-size:1rem;
+cursor:pointer;
+word-break:break-word;
+transition:.3s;
+}
+
+.completed{
+text-decoration:line-through;
+opacity:.5;
+}
+
+/* ==========================
+   DELETE BUTTON
+========================== */
+
+.delete-btn{
+
+border:none;
+background:#F6D6D6;
+padding:8px 12px;
+border-radius:12px;
+cursor:pointer;
+transition:.3s;
+font-size:.9rem;
+
+}
+
+.delete-btn:hover{
+background:#F2B8B8;
+}
+
+/* ==========================
+   EMPTY STATE
+========================== */
+
+.empty{
+text-align:center;
+padding:35px;
+color:#9E9E9E;
+font-size:.95rem;
+}
+
+/* ==========================
+   DARK MODE
+========================== */
+
+.dark{
+background:#202020;
+}
+
+.dark .container{
+background:#2B2B2B;
+}
+
+.dark h1{
+color:white;
+}
+
+.dark .subtitle{
+color:#B5B5B5;
+}
+
+.dark #todo-input{
+
+background:#3A3A3A;
+color:white;
+}
+
+.dark .todo-item{
+background:#353535;
+
+}
+
+.dark .todo-text{
+color:white;
+}
+
+.dark .counter{
+color:#D2D2D2;
+}
+
+/* ==========================
+   TOGGLE
+========================== */
+
+.theme-toggle{
+display:flex;
+justify-content:flex-end;
+margin-bottom:20px;
+
+}
+
+#theme-btn{
+border:none;
+
+background:#EFEAE6;
+padding:10px 14px;
+border-radius:12px;
+cursor:pointer;
+transition:.3s;
+
+}
+
+#theme-btn:hover{
+background:#D8C4B6;
+}
+
+footer{
+margin-top:30px;
+text-align:center;
+font-size:.85rem;
+color:#999;
+}
+
+/* ANIMATION */
+
+.todo-item{
+animation:fade .4s ease;
+}
+
+@keyframes fade{
+
+from{
+opacity:0;
+transform:translateY(15px);
+}
+
+to{
+
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+
+@media(max-width:600px){
+
+.container{
+padding:25px;
+
+}
+
+.input-group{
+flex-direction:column;
+}
+
+#add-btn{
+width:100%;
+}
+
+.filters{
+flex-wrap:wrap;
+}
+
+.counter{
+flex-direction:column;
+gap:8px;
+text-align:center;
+
+}
+
+h1{
+font-size:2rem;
+}
+
+}
+.visually-hidden {
+    position: absolute;
+    left: -9999px;
+}
